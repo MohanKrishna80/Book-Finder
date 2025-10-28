@@ -5,10 +5,12 @@ const Home = ({ addToFavorites }) => {
   const [query, setQuery] = useState("");
   const [books, setBooks] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [searched, setSearched] = useState(false); // new state to track if a search was made
 
   const fetchBooks = async () => {
     if (!query.trim()) return;
     setLoading(true);
+    setSearched(true);
     try {
       const res = await fetch(`https://openlibrary.org/search.json?title=${query}`);
       const data = await res.json();
@@ -47,6 +49,10 @@ const Home = ({ addToFavorites }) => {
       </div>
 
       {loading && <p className="text-center text-gray-400">Loading books...</p>}
+
+      {!loading && searched && books.length === 0 && (
+        <p className="text-center text-gray-400">No books found. Try a different title.</p>
+      )}
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {books.map((book) => (
